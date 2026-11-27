@@ -1,0 +1,15 @@
+test_chunking_overlap (test_rag_lab.TestRAG.test_chunking_overlap) ... ok
+test_cosseno (test_rag_lab.TestRAG.test_cosseno) ... ok
+test_embedding_http_mock (test_rag_lab.TestRAG.test_embedding_http_mock) ... ok
+test_embedding_lexical (test_rag_lab.TestRAG.test_embedding_lexical) ... ok
+test_erro_http_mock (test_rag_lab.TestRAG.test_erro_http_mock) ... ok
+test_erro_status_http_mock (test_rag_lab.TestRAG.test_erro_status_http_mock) ... ok
+test_evidencia (test_rag_lab.TestRAG.test_evidencia) ... ok
+test_geracao_http_mock (test_rag_lab.TestRAG.test_geracao_http_mock) ... ok
+test_prompt (test_rag_lab.TestRAG.test_prompt) ... ok
+test_ranking (test_rag_lab.TestRAG.test_ranking) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.008s
+
+OK

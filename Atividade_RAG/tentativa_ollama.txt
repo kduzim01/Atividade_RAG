@@ -1,0 +1,6 @@
+
+ERRO: Falha no Ollama (/api/embeddings): HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/embeddings (Caused by NewConnectionError("HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [Errno 111] Connection refused"))
+O modo real não foi concluído. Verifique servidor e modelos; não há fallback silencioso.
+LABORATÓRIO RAG | MODO REAL
+Modelos: all-minilm llama3.2:1b
+exit=1

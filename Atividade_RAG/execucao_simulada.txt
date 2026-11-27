@@ -1,0 +1,74 @@
+LABORATÓRIO RAG | MODO SIMULADO
+Vetores lexicais sintéticos; geração extrativa simulada (sem LLM).
+
+=== Teste dentro do contexto | RAG ON | chunk=180, overlap=40 | total=6 ===
+PERGUNTA: Qual o valor do auxílio home office e em quais dias a presença é obrigatória?
+[RETRIEVAL] Top-2:
+  Chunk 2 | score=0.4729 | are podem trabalhar em regime presencial flexível,
+sendo obrigatória a presença física no escritório apenas às terças e quintas-feiras.
+O auxílio-home office mensal foi fixado no v
+  Chunk 3 | score=0.2601 | xílio-home office mensal foi fixado no valor de R$ 450,00 para custeio de internet e energia elétrica.
+Para solicitar reembolso de equipamentos como monitores e cadeiras ergonômica
+[GENERATION] [SIMULAÇÃO EXTRATIVA; NÃO É LLM] are podem trabalhar em regime presencial flexível,
+sendo obrigatória a presença física no escritório apenas às terças e quintas-feiras.
+O auxílio-home office mensal foi fixado no v | xílio-home office mensal foi fixado no valor de R$ 450,00 para custeio de internet e energia elétrica.
+Para solicitar reembolso de equipamentos como monitores e cadeiras ergonômica
+[EVIDÊNCIA] 450,00: SIM; terças e quintas-feiras: SIM
+[RETRIEVAL] evidência completa pelo critério literal
+
+=== Teste fora do contexto | RAG ON | chunk=180, overlap=40 | total=6 ===
+PERGUNTA: Qual é o valor do vale-refeição diário pago pela empresa?
+[RETRIEVAL] Top-2:
+  Chunk 1 | score=0.1890 | A política de trabalho remoto da empresa TechCorp foi atualizada em outubro de 2026.
+Os colaboradores do departamento de Engenharia de Software podem trabalhar em regime presencial
+  Chunk 3 | score=0.0867 | xílio-home office mensal foi fixado no valor de R$ 450,00 para custeio de internet e energia elétrica.
+Para solicitar reembolso de equipamentos como monitores e cadeiras ergonômica
+[GENERATION] [SIMULAÇÃO EXTRATIVA; NÃO É LLM] Desculpe, não encontrei essa informação nos documentos oficiais.
+
+=== Desafio 1 | RAG OFF ===
+PERGUNTA: Como funciona a solicitação de reembolso de equipamentos de TI na empresa?
+[GENERATION] NÃO EXECUTADO: modo simulado não dispõe de LLM.
+
+=== Desafio 1 | RAG ON | chunk=180, overlap=40 | total=6 ===
+PERGUNTA: Como funciona a solicitação de reembolso de equipamentos de TI na empresa?
+[RETRIEVAL] Top-2:
+  Chunk 1 | score=0.2041 | A política de trabalho remoto da empresa TechCorp foi atualizada em outubro de 2026.
+Os colaboradores do departamento de Engenharia de Software podem trabalhar em regime presencial
+  Chunk 3 | score=0.1873 | xílio-home office mensal foi fixado no valor de R$ 450,00 para custeio de internet e energia elétrica.
+Para solicitar reembolso de equipamentos como monitores e cadeiras ergonômica
+[GENERATION] [SIMULAÇÃO EXTRATIVA; NÃO É LLM] xílio-home office mensal foi fixado no valor de R$ 450,00 para custeio de internet e energia elétrica.
+Para solicitar reembolso de equipamentos como monitores e cadeiras ergonômica
+[EVIDÊNCIA] Serviços-TI: NÃO; dia 15: NÃO; nota fiscal: NÃO; CPF: NÃO
+[RETRIEVAL] evidência incompleta pelo critério literal
+
+=== Desafio 2 - pequeno | RAG ON | chunk=40, overlap=10 | total=24 ===
+PERGUNTA: O que acontece se o funcionário faltar no dia presencial?
+[RETRIEVAL] Top-2:
+  Chunk 6 | score=0.2236 | trabalhar em regime presencial flexível,
+  Chunk 7 | score=0.2236 | flexível,
+sendo obrigatória a presença
+[GENERATION] [SIMULAÇÃO EXTRATIVA; NÃO É LLM] Desculpe, não encontrei essa informação nos documentos oficiais.
+[EVIDÊNCIA] dias presenciais obrigatórios: NÃO; sem justificativa médica: NÃO; desconto proporcional: NÃO; banco de horas: NÃO
+[RETRIEVAL] evidência incompleta pelo critério literal
+
+=== Desafio 2 - grande | RAG ON | chunk=500, overlap=50 | total=2 ===
+PERGUNTA: O que acontece se o funcionário faltar no dia presencial?
+[RETRIEVAL] Top-2:
+  Chunk 1 | score=0.1793 | A política de trabalho remoto da empresa TechCorp foi atualizada em outubro de 2026.
+Os colaboradores do departamento de Engenharia de Software podem trabalhar em regime presencial flexível,
+sendo obrigatória a presença física no escritório apenas às terças e quintas-feiras.
+O auxílio-home office mensal foi fixado no valor de R$ 450,00 para custeio de internet e energia elétrica.
+Para solicitar reembolso de equipamentos como monitores e cadeiras ergonômicas, o funcionário deve abrir um chamado n
+  Chunk 2 | score=0.1491 | ergonômicas, o funcionário deve abrir um chamado no portal 'Serviços-TI' até o dia 15 de cada mês, anexando a nota fiscal em seu CPF.
+Ausências em dias presenciais obrigatórios sem justificativa médica resultam em desconto proporcional no banco de horas.
+[GENERATION] [SIMULAÇÃO EXTRATIVA; NÃO É LLM] A política de trabalho remoto da empresa TechCorp foi atualizada em outubro de 2026.
+Os colaboradores do departamento de Engenharia de Software podem trabalhar em regime presencial flexível,
+sendo obrigatória a presença física no escritório apenas às terças e quintas-feiras.
+O auxílio-home office mensal foi fixado no valor de R$ 450,00 para custeio de internet e energia elétrica.
+Para solicitar reembolso de equipamentos como monitores e cadeiras ergonômicas, o funcionário deve abrir um chamado n | ergonômicas, o funcionário deve abrir um chamado no portal 'Serviços-TI' até o dia 15 de cada mês, anexando a nota fiscal em seu CPF.
+Ausências em dias presenciais obrigatórios sem justificativa médica resultam em desconto proporcional no banco de horas.
+[EVIDÊNCIA] dias presenciais obrigatórios: SIM; sem justificativa médica: SIM; desconto proporcional: SIM; banco de horas: SIM
+[RETRIEVAL] evidência completa pelo critério literal
+
+Arquivos de evidência: resultados_simulados/resultados.json e resultados_simulados/relatorio.md
+Similaridade manual: cos([1,2], [2,1]) = 0.7999999999999998
